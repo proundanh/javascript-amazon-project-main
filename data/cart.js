@@ -42,3 +42,21 @@ export function removeFromCart(id) {
 function saveToStorage() {
   localStorage.setItem("cart", JSON.stringify(cart));
 }
+
+export function updateCartQuantity(classIdToChange) {
+  let cartQuantity = 0;
+  cart.forEach((cartItem) => {
+    cartQuantity += cartItem.quantity;
+  });
+  document.querySelector(`.${classIdToChange}`).innerHTML = cartQuantity;
+}
+
+export function updateQuantity(productId, newQuantity) {
+  cart.forEach((item) => {
+    if (item.id === productId) {
+      item.quantity = newQuantity;
+      localStorage.setItem("cart", JSON.stringify(cart));
+      return;
+    }
+  });
+}
