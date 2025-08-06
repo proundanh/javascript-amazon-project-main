@@ -1,3 +1,4 @@
+import { cart } from "../data/cart.js";
 console.log("hello");
 
 let productsHTML = "";
@@ -47,9 +48,8 @@ products.forEach((product) => {
 
           <div class="product-spacer"></div>
 
-          <div class="added-to-cart">
-            <img src="images/icons/checkmark.png" />
-            Added
+          <div class="added-to-cart js-added-to-cart-${product.id}">
+            
           </div>
 
           <button class="add-to-cart-button
@@ -65,10 +65,27 @@ products.forEach((product) => {
 console.log(productsHTML);
 
 document.querySelector(".js-products-grid").innerHTML = productsHTML;
+let timeId = null;
 
 document.querySelectorAll(".js-add-to-cart-button").forEach((button) => {
   button.addEventListener("click", () => {
     const productId = button.dataset.productId;
+    document.querySelector(
+      `.js-added-to-cart-${productId}`
+    ).innerHTML = `<img src="images/icons/checkmark.png" />
+            Added`;
+    document
+      .querySelector(`.js-added-to-cart-${productId}`)
+      .classList.add(`css-added-to-cart-on`);
+
+    if (timeId != null) clearTimeout(timeId);
+    timeId = setTimeout(() => {
+      clearTimeout(timeId);
+      document
+        .querySelector(`.js-added-to-cart-${productId}`)
+        .classList.remove(`css-added-to-cart-on`);
+    }, 2000);
+
     const quantity = Number(
       document.querySelector(`.js-quantity-selector-${productId}`).value
     );
