@@ -1,18 +1,21 @@
-import { cart } from "../data/cart.js";
+import { cart, removeFromCart } from "../data/cart.js";
 import { products } from "../data/products.js";
 import { formatCurrency } from "./utils/money.js";
 
-let cartSummaryHTML = "";
+function createPage() {
+  let cartSummaryHTML = "";
 
-cart.forEach((cartItem) => {
-  const productId = cartItem.id;
+  cart.forEach((cartItem) => {
+    const productId = cartItem.id;
 
-  let matchingProduct;
-  products.forEach((product) => {
-    if (product.id === productId) matchingProduct = product;
-  });
-  console.log(matchingProduct);
-  cartSummaryHTML += `<div class="cart-item-container">
+    let matchingProduct;
+    products.forEach((product) => {
+      if (product.id === productId) matchingProduct = product;
+    });
+    console.log(matchingProduct);
+    cartSummaryHTML += `<div class="cart-item-container js-cart-item-container-${
+      matchingProduct.id
+    }">
             <div class="delivery-date">Delivery date: Tuesday, June 21</div>
 
             <div class="cart-item-details-grid">
@@ -35,7 +38,8 @@ cart.forEach((cartItem) => {
                   <span class="update-quantity-link link-primary">
                     Update
                   </span>
-                  <span class="delete-quantity-link link-primary">
+                  <span class="delete-quantity-link link-primary js-delete-link"
+                  data-product-id = ${cartItem.id}>
                     Delete
                   </span>
                 </div>
@@ -82,6 +86,27 @@ cart.forEach((cartItem) => {
               </div>
             </div>
           </div>`;
+  });
+  // console.log(cartSummaryHTML);
+  document.querySelector(".js-order-summary").innerHTML = cartSummaryHTML;
+}
+
+createPage();
+
+document.querySelectorAll(".js-delete-link").forEach((link) => {
+  link.addEventListener("click", () => {
+    removeFromCart(link.dataset.productId);
+
+    // const idx = cart.findIndex((item) => item.id === link.dataset.productId);
+    // if (idx !== -1) {
+    //   cart.splice(idx, 1);
+    // }
+
+    const container = document.querySelector(
+      `.js-cart-item-container-${link.dataset.productId}`
+    );
+    container.remove();
+
+    // createPage();
+  });
 });
-console.log(cartSummaryHTML);
-document.querySelector(".js-order-summary").innerHTML = cartSummaryHTML;
