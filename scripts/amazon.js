@@ -66,7 +66,7 @@ products.forEach((product) => {
     `;
 });
 
-console.log(productsHTML);
+// console.log(productsHTML);
 
 document.querySelector(".js-products-grid").innerHTML = productsHTML;
 
