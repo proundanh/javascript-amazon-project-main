@@ -1,4 +1,6 @@
 import { cart } from "../data/cart.js";
+import { products } from "../data/products.js";
+
 console.log("hello");
 
 let productsHTML = "";
@@ -48,7 +50,9 @@ products.forEach((product) => {
 
           <div class="product-spacer"></div>
 
-          <div class="added-to-cart js-added-to-cart-${product.id}">
+          <div class="added-to-cart js-added-to-cart-${
+            product.id
+          } data-timer-id =''">
             
           </div>
 
@@ -65,11 +69,15 @@ products.forEach((product) => {
 console.log(productsHTML);
 
 document.querySelector(".js-products-grid").innerHTML = productsHTML;
-let timeId = null;
 
 document.querySelectorAll(".js-add-to-cart-button").forEach((button) => {
   button.addEventListener("click", () => {
     const productId = button.dataset.productId;
+
+    const targetEl = document.querySelector(`.js-added-to-cart-${productId}`);
+    const prevTimer = targetEl.dataset.timerId;
+    if (prevTimer) clearTimeout(prevTimer);
+    //lưu cái timeId timeout từng thằng tự quản lý, tới hàm kiểm tra xem nó có tồn tại trước k, nếu có thì clear và gán lại timeId mới
     document.querySelector(
       `.js-added-to-cart-${productId}`
     ).innerHTML = `<img src="images/icons/checkmark.png" />
@@ -78,13 +86,13 @@ document.querySelectorAll(".js-add-to-cart-button").forEach((button) => {
       .querySelector(`.js-added-to-cart-${productId}`)
       .classList.add(`css-added-to-cart-on`);
 
-    if (timeId != null) clearTimeout(timeId);
-    timeId = setTimeout(() => {
-      clearTimeout(timeId);
+    const newTimeId = setTimeout(() => {
       document
         .querySelector(`.js-added-to-cart-${productId}`)
         .classList.remove(`css-added-to-cart-on`);
     }, 2000);
+
+    targetEl.dataset.timerId = newTimeId;
 
     const quantity = Number(
       document.querySelector(`.js-quantity-selector-${productId}`).value
