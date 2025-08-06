@@ -1,4 +1,4 @@
-import { cart } from "../data/cart.js";
+import * as cartModule from "../data/cart.js";
 import { products } from "../data/products.js";
 
 console.log("hello");
@@ -73,48 +73,40 @@ document.querySelector(".js-products-grid").innerHTML = productsHTML;
 document.querySelectorAll(".js-add-to-cart-button").forEach((button) => {
   button.addEventListener("click", () => {
     const productId = button.dataset.productId;
-
-    const targetEl = document.querySelector(`.js-added-to-cart-${productId}`);
-    const prevTimer = targetEl.dataset.timerId;
-    if (prevTimer) clearTimeout(prevTimer);
-    //lưu cái timeId timeout từng thằng tự quản lý, tới hàm kiểm tra xem nó có tồn tại trước k, nếu có thì clear và gán lại timeId mới
-    document.querySelector(
-      `.js-added-to-cart-${productId}`
-    ).innerHTML = `<img src="images/icons/checkmark.png" />
-            Added`;
-    document
-      .querySelector(`.js-added-to-cart-${productId}`)
-      .classList.add(`css-added-to-cart-on`);
-
-    const newTimeId = setTimeout(() => {
-      document
-        .querySelector(`.js-added-to-cart-${productId}`)
-        .classList.remove(`css-added-to-cart-on`);
-    }, 2000);
-
-    targetEl.dataset.timerId = newTimeId;
-
-    const quantity = Number(
-      document.querySelector(`.js-quantity-selector-${productId}`).value
-    );
-    let matchingItem;
-    cart.forEach((item) => {
-      if (item.productId === productId) matchingItem = item;
-    });
-    if (matchingItem) matchingItem.quantity += quantity;
-    else
-      cart.push({
-        productId,
-        quantity,
-      });
-
-    let cartQuantity = 0;
-    cart.forEach((item) => {
-      cartQuantity += item.quantity;
-    });
-
-    document.querySelector(".js-cart-quantity").innerText = cartQuantity;
-
-    console.log(cart);
+    addedMessage(productId);
+    cartModule.addToCart(productId);
+    updateCartQuantity();
   });
 });
+
+function updateCartQuantity() {
+  let cartQuantity = 0;
+  cartModule.cart.forEach((cartItem) => {
+    cartQuantity += cartItem.quantity;
+  });
+  document.querySelector(".js-cart-quantity").innerText = cartQuantity;
+}
+
+function addedMessage(productId) {
+  document.querySelector(
+    `.js-added-to-cart-${productId}`
+  ).innerHTML = `<img src="images/icons/checkmark.png" />
+            Added`;
+  document
+    .querySelector(`.js-added-to-cart-${productId}`)
+    .classList.add(`css-added-to-cart-on`);
+  addedMessageSetTimeOut(productId);
+}
+
+function addedMessageSetTimeOut(productId) {
+  const targetEl = document.querySelector(`.js-added-to-cart-${productId}`);
+  const prevTimer = targetEl.dataset.timerId;
+  //lưu cái timeId timeout từng thằng tự quản lý, tới hàm kiểm tra xem nó có tồn tại trước k, nếu có thì clear và gán lại timeId mới
+  if (prevTimer) clearTimeout(prevTimer);
+  const newTimeId = setTimeout(() => {
+    document
+      .querySelector(`.js-added-to-cart-${productId}`)
+      .classList.remove(`css-added-to-cart-on`);
+  }, 2000);
+  targetEl.dataset.timerId = newTimeId;
+}
