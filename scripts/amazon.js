@@ -1,4 +1,4 @@
-import * as cartModule from "../data/cart.js";
+import { cart, addToCart, removeFromCart } from "../data/cart.js";
 import { products } from "../data/products.js";
 import { formatCurrency } from "./utils/money.js";
 console.log("hello");
@@ -74,14 +74,16 @@ document.querySelectorAll(".js-add-to-cart-button").forEach((button) => {
   button.addEventListener("click", () => {
     const productId = button.dataset.productId;
     addedMessage(productId);
-    cartModule.addToCart(productId);
+    addToCart(productId);
     updateCartQuantity();
+    console.log(cart);
   });
 });
-
+// let cartQuantity = 0;
+updateCartQuantity();
 function updateCartQuantity() {
   let cartQuantity = 0;
-  cartModule.cart.forEach((cartItem) => {
+  cart.forEach((cartItem) => {
     cartQuantity += cartItem.quantity;
   });
   document.querySelector(".js-cart-quantity").innerText = cartQuantity;

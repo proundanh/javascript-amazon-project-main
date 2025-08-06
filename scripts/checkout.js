@@ -2,20 +2,20 @@ import { cart, removeFromCart } from "../data/cart.js";
 import { products } from "../data/products.js";
 import { formatCurrency } from "./utils/money.js";
 
-function createPage() {
-  let cartSummaryHTML = "";
+// function createPage() {
+let cartSummaryHTML = "";
 
-  cart.forEach((cartItem) => {
-    const productId = cartItem.id;
+cart.forEach((cartItem) => {
+  const productId = cartItem.id;
 
-    let matchingProduct;
-    products.forEach((product) => {
-      if (product.id === productId) matchingProduct = product;
-    });
-    console.log(matchingProduct);
-    cartSummaryHTML += `<div class="cart-item-container js-cart-item-container-${
-      matchingProduct.id
-    }">
+  let matchingProduct;
+  products.forEach((product) => {
+    if (product.id === productId) matchingProduct = product;
+  });
+  console.log(matchingProduct);
+  cartSummaryHTML += `<div class="cart-item-container js-cart-item-container-${
+    matchingProduct.id
+  }">
             <div class="delivery-date">Delivery date: Tuesday, June 21</div>
 
             <div class="cart-item-details-grid">
@@ -86,12 +86,12 @@ function createPage() {
               </div>
             </div>
           </div>`;
-  });
-  // console.log(cartSummaryHTML);
-  document.querySelector(".js-order-summary").innerHTML = cartSummaryHTML;
-}
+});
+// console.log(cartSummaryHTML);
+document.querySelector(".js-order-summary").innerHTML = cartSummaryHTML;
+// }
 
-createPage();
+// createPage();
 
 document.querySelectorAll(".js-delete-link").forEach((link) => {
   link.addEventListener("click", () => {

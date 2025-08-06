@@ -1,4 +1,4 @@
-export let cart = [
+export let cart = JSON.parse(localStorage.getItem("cart")) || [
   {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
     quantity: 2,
@@ -9,22 +9,36 @@ export let cart = [
   },
 ];
 
-export function addToCart(productId) {
+///////////////////////////////////////////////
+let stored = JSON.parse(localStorage.getItem("cart")) || [];
+cart = stored.map((item) => ({
+  id: item.id ?? item.productId, // nếu có productId thì đổi thành id
+  quantity: item.quantity,
+}));
+//clear LocalStorage cũ thôi
+//////////////////////////////////////////////
+export function addToCart(id) {
   const quantity = Number(
-    document.querySelector(`.js-quantity-selector-${productId}`).value
+    document.querySelector(`.js-quantity-selector-${id}`).value
   );
   let matchingItem;
   cart.forEach((cartItem) => {
-    if (cartItem.productId === productId) matchingItem = cartItem;
+    if (cartItem.id === id) matchingItem = cartItem;
   });
   if (matchingItem) matchingItem.quantity += quantity;
   else
     cart.push({
-      productId,
+      id,
       quantity,
     });
+  saveToStorage();
 }
 
-export function removeFromCart(productId) {
-  cart = cart.filter((item) => item.id !== productId);
+export function removeFromCart(id) {
+  cart = cart.filter((item) => item.id !== id);
+  saveToStorage();
+}
+
+function saveToStorage() {
+  localStorage.setItem("cart", JSON.stringify(cart));
 }
