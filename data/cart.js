@@ -1,3 +1,5 @@
+// import { deliveryOptions } from "./deliveryOptions";
+
 export let cart = JSON.parse(localStorage.getItem("cart"));
 if (!cart) {
   cart = [
@@ -65,4 +67,11 @@ export function updateQuantity(productId, newQuantity) {
       return;
     }
   });
+}
+
+export function updateDeliveryOption(productId, deliveryOptionId) {
+  cart.forEach((cartItem) => {
+    if (cartItem.id === productId) cartItem.deliveryOptionId = deliveryOptionId;
+  });
+  saveToStorage();
 }
