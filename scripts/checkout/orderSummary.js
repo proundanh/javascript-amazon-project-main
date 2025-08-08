@@ -11,8 +11,10 @@ import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
 import {
   deliveryOptions,
   getTheDeliveryOption,
+  calculateDeliveryDate,
 } from "../../data/deliveryOptions.js";
 import { renderPaymentSummary } from "./paymentSummary.js";
+import renderCheckoutHeader from "./checkoutHeader.js";
 
 export function renderOrderSummary() {
   // function createPage() {
@@ -31,9 +33,7 @@ export function renderOrderSummary() {
     //   if (option.id === deliveryOptionId) deliveryOption = option;
     // });
 
-    const today = dayjs();
-    const deliveryDate = today.add(deliveryOption.deliveryDays, "days");
-    const dateString = deliveryDate.format("dddd, MMMM D");
+    const dateString = calculateDeliveryDate(deliveryOption);
 
     cartSummaryHTML += `
   <div class="cart-item-container js-cart-item-container-${matchingProduct.id}">
@@ -96,9 +96,7 @@ export function renderOrderSummary() {
   function deliveryOptionsHTML(matchingProduct, cartItem) {
     let html = "";
     deliveryOptions.forEach((deliveryOption) => {
-      const today = dayjs();
-      const deliveryDate = today.add(deliveryOption.deliveryDays, "days");
-      const dateString = deliveryDate.format("dddd, MMMM D");
+      const dateString = calculateDeliveryDate(deliveryOption);
       const priceString =
         deliveryOption.priceCents === 0
           ? "FREE"
@@ -137,12 +135,13 @@ export function renderOrderSummary() {
       //   cart.splice(idx, 1);
       // }
 
-      const container = document.querySelector(
-        `.js-cart-item-container-${link.dataset.productId}`
-      );
-      container.remove();
-      updateCartQuantity("return-to-home-link-quantity");
+      // const container = document.querySelector(
+      //   `.js-cart-item-container-${link.dataset.productId}`
+      // );
+      // container.remove();
+      // updateCartQuantity("return-to-home-link-quantity");
       // createPage();
+      renderCheckoutHeader();
       renderOrderSummary();
       renderPaymentSummary();
     });
@@ -154,7 +153,7 @@ export function renderOrderSummary() {
       document
         .querySelector(`.js-cart-item-container-${link.dataset.productId}`)
         .classList.add("is-editing-quantity");
-      updateCartQuantity("return-to-home-link-quantity");
+      // updateCartQuantity("return-to-home-link-quantity");
 
       // createPage();
     });
@@ -179,9 +178,10 @@ export function renderOrderSummary() {
 
       document.querySelector(`.js-quantity-label-${productId}`).innerText =
         valueInput;
-      updateCartQuantity("return-to-home-link-quantity");
+      // updateCartQuantity("return-to-home-link-quantity");
 
       // createPage();
+      renderCheckoutHeader();
       renderOrderSummary();
       renderPaymentSummary();
     });
@@ -207,9 +207,10 @@ export function renderOrderSummary() {
 
         document.querySelector(`.js-quantity-label-${productId}`).innerText =
           valueInput;
-        updateCartQuantity("return-to-home-link-quantity");
+        // updateCartQuantity("return-to-home-link-quantity");
 
         // createPage();
+        renderCheckoutHeader();
         renderOrderSummary();
         renderPaymentSummary();
       }
@@ -225,7 +226,7 @@ export function renderOrderSummary() {
   //     cartQuantity;
   // }
 
-  updateCartQuantity("return-to-home-link-quantity");
+  // updateCartQuantity("return-to-home-link-quantity");
 
   document.querySelectorAll(".js-delivery-option").forEach((element) => {
     element.addEventListener("click", () => {
@@ -233,6 +234,7 @@ export function renderOrderSummary() {
       updateDeliveryOption(productId, deliveryOptionId);
       renderOrderSummary();
       renderPaymentSummary();
+      renderCheckoutHeader();
     });
   });
 }

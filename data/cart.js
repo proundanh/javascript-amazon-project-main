@@ -16,6 +16,14 @@ if (!cart) {
   ];
 }
 
+export function getTotalQuantity() {
+  let cartQuantity = 0;
+  cart.forEach((cartItem) => {
+    cartQuantity += cartItem.quantity;
+  });
+  return cartQuantity;
+}
+
 ///////////////////////////////////////////////
 // let stored = JSON.parse(localStorage.getItem("cart")) || [];
 // cart = stored.map((item) => ({

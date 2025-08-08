@@ -1,5 +1,19 @@
 import { renderOrderSummary } from "./checkout/orderSummary.js";
 import { renderPaymentSummary } from "./checkout/paymentSummary.js";
+import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
+// import isSatSun from "./checkout/orderSummary.js";
+import renderCheckoutHeader from "./checkout/checkoutHeader.js";
 
 renderOrderSummary();
 renderPaymentSummary();
+renderCheckoutHeader();
+
+//ex 15
+// const today = dayjs();
+// console.log(today.format("MMMM D"));
+
+// console.log(today.add(1, "month").format("MMMM D"));
+// console.log(today.subtract(1, "month").format("MMMM D"));
+
+// console.log(today.subtract(1, "month").format("dddd"));
+// console.log(isSatSun(today.add(3, "day")));
