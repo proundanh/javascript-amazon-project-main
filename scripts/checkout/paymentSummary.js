@@ -1,6 +1,6 @@
 import { cart } from "../../data/cart.js";
 import { getProduct } from "../../data/products.js";
-import { formatCurrency } from "../utils/money.js";
+import formatCurrency from "../utils/money.js";
 import { getTheDeliveryOption } from "../../data/deliveryOptions.js";
 
 export function renderPaymentSummary() {
