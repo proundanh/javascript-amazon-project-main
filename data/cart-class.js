@@ -1,14 +1,14 @@
 class Cart {
   cartItem;
-  localStorageKey;
+  #localStorageKey;
 
   constructor(localStorageKey) {
-    this.localStorageKey = localStorageKey;
-    this.loadFromStorage();
+    this.#localStorageKey = localStorageKey;
+    this.#loadFromStorage();
   }
 
-  loadFromStorage() {
-    this.cartItem = JSON.parse(localStorage.getItem(this.localStorageKey));
+  #loadFromStorage() {
+    this.cartItem = JSON.parse(localStorage.getItem(this.#localStorageKey));
     if (!this.cartItem) {
       this.cartItem = [
         {
@@ -26,7 +26,7 @@ class Cart {
   }
 
   saveToStorage() {
-    localStorage.setItem(this.localStorageKey, JSON.stringify(this.cartItem));
+    localStorage.setItem(this.#localStorageKey, JSON.stringify(this.cartItem));
   }
 
   addToCart(id) {
@@ -101,7 +101,7 @@ class Cart {
       if (item.id === productId) {
         item.quantity = newQuantity;
         localStorage.setItem(
-          this.localStorageKey,
+          this.#localStorageKey,
           JSON.stringify(this.cartItem)
         );
         return;
@@ -114,6 +114,7 @@ const cart = new Cart("cart-oop");
 const businessCart = new Cart("cart-business");
 
 cart.addToCart("83d4ca15-0f35-48f5-b7a3-1ea210004f2e");
+businessCart.addToCart("54e0eccd-8f36-462b-b68a-8182611d9add");
 
 console.log(cart);
 console.log(businessCart);
