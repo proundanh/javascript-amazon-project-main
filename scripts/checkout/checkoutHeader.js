@@ -1,4 +1,6 @@
 import * as cartData from "../../data/cart.js";
+// import { loadProducts } from "../../data/products.js";
+// loadProducts(renderCheckoutHeader);
 
 export default function renderCheckoutHeader() {
   let temp;

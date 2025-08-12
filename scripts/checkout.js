@@ -5,10 +5,13 @@ import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
 import renderCheckoutHeader from "./checkout/checkoutHeader.js";
 // import "../data/cart-class.js";
 import "../data/backend-practice.js";
+import { loadProducts } from "../data/products.js";
 
-renderOrderSummary();
-renderPaymentSummary();
-renderCheckoutHeader();
+loadProducts(() => {
+  renderOrderSummary();
+  renderPaymentSummary();
+  renderCheckoutHeader();
+});
 
 //ex 15
 // const today = dayjs();

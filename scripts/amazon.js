@@ -4,14 +4,17 @@ import {
   removeFromCart,
   updateCartQuantity,
 } from "../data/cart.js";
-import { products } from "../data/products.js";
+import { products, loadProducts } from "../data/products.js";
 import formatCurrency from "./utils/money.js";
 console.log("hello");
 
-let productsHTML = "";
+loadProducts(renderProductsGrid);
 
-products.forEach((product) => {
-  productsHTML += `
+function renderProductsGrid() {
+  let productsHTML = "";
+
+  products.forEach((product) => {
+    productsHTML += `
         <div class="product-container">
           <div class="product-image-container">
             <img
@@ -70,52 +73,53 @@ products.forEach((product) => {
            >Add to Cart</button>
         </div>
     `;
-});
-
-// console.log(productsHTML);
-
-document.querySelector(".js-products-grid").innerHTML = productsHTML;
-
-document.querySelectorAll(".js-add-to-cart-button").forEach((button) => {
-  button.addEventListener("click", () => {
-    const productId = button.dataset.productId;
-    addedMessage(productId);
-    addToCart(productId);
-    updateCartQuantity("js-cart-quantity");
-    console.log(cart);
   });
-});
-// let cartQuantity = 0;
-updateCartQuantity("js-cart-quantity");
-//export from cart
-// function updateCartQuantity() {
-//   let cartQuantity = 0;
-//   cart.forEach((cartItem) => {
-//     cartQuantity += cartItem.quantity;
-//   });
-//   document.querySelector(".js-cart-quantity").innerHTML = cartQuantity;
-// }
 
-function addedMessage(productId) {
-  document.querySelector(
-    `.js-added-to-cart-${productId}`
-  ).innerHTML = `<img src="images/icons/checkmark.png" />
+  // console.log(productsHTML);
+
+  document.querySelector(".js-products-grid").innerHTML = productsHTML;
+
+  document.querySelectorAll(".js-add-to-cart-button").forEach((button) => {
+    button.addEventListener("click", () => {
+      const productId = button.dataset.productId;
+      addedMessage(productId);
+      addToCart(productId);
+      updateCartQuantity("js-cart-quantity");
+      console.log(cart);
+    });
+  });
+  // let cartQuantity = 0;
+  updateCartQuantity("js-cart-quantity");
+  //export from cart
+  // function updateCartQuantity() {
+  //   let cartQuantity = 0;
+  //   cart.forEach((cartItem) => {
+  //     cartQuantity += cartItem.quantity;
+  //   });
+  //   document.querySelector(".js-cart-quantity").innerHTML = cartQuantity;
+  // }
+
+  function addedMessage(productId) {
+    document.querySelector(
+      `.js-added-to-cart-${productId}`
+    ).innerHTML = `<img src="images/icons/checkmark.png" />
             Added`;
-  document
-    .querySelector(`.js-added-to-cart-${productId}`)
-    .classList.add(`css-added-to-cart-on`);
-  addedMessageSetTimeOut(productId);
-}
-
-function addedMessageSetTimeOut(productId) {
-  const targetEl = document.querySelector(`.js-added-to-cart-${productId}`);
-  const prevTimer = targetEl.dataset.timerId;
-  //lưu cái timeId timeout từng thằng tự quản lý, tới hàm kiểm tra xem nó có tồn tại trước k, nếu có thì clear và gán lại timeId mới
-  if (prevTimer) clearTimeout(prevTimer);
-  const newTimeId = setTimeout(() => {
     document
       .querySelector(`.js-added-to-cart-${productId}`)
-      .classList.remove(`css-added-to-cart-on`);
-  }, 2000);
-  targetEl.dataset.timerId = newTimeId;
+      .classList.add(`css-added-to-cart-on`);
+    addedMessageSetTimeOut(productId);
+  }
+
+  function addedMessageSetTimeOut(productId) {
+    const targetEl = document.querySelector(`.js-added-to-cart-${productId}`);
+    const prevTimer = targetEl.dataset.timerId;
+    //lưu cái timeId timeout từng thằng tự quản lý, tới hàm kiểm tra xem nó có tồn tại trước k, nếu có thì clear và gán lại timeId mới
+    if (prevTimer) clearTimeout(prevTimer);
+    const newTimeId = setTimeout(() => {
+      document
+        .querySelector(`.js-added-to-cart-${productId}`)
+        .classList.remove(`css-added-to-cart-on`);
+    }, 2000);
+    targetEl.dataset.timerId = newTimeId;
+  }
 }
