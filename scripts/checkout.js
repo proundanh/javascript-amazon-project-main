@@ -3,7 +3,8 @@ import { renderPaymentSummary } from "./checkout/paymentSummary.js";
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
 // import isSatSun from "./checkout/orderSummary.js";
 import renderCheckoutHeader from "./checkout/checkoutHeader.js";
-import "../data/cart-class.js";
+// import "../data/cart-class.js";
+import "../data/backend-practice.js";
 
 renderOrderSummary();
 renderPaymentSummary();
