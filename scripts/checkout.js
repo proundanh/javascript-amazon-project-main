@@ -44,15 +44,24 @@ import { loadProductsFetch } from "../data/products.js";
 // });
 
 async function loadPage() {
-  await loadProductsFetch();
-
-  //có thể lưu giá trị resolve trả về vào 1 biến
-  //như ở đây biến value lưu gái trị 'value1'
-  const value = await new Promise((resolve) => {
-    loadCart(() => {
-      resolve("value1");
+  try {
+    //throw 'error1';
+    await loadProductsFetch();
+    //có thể lưu giá trị resolve trả về vào 1 biến
+    //như ở đây biến value lưu gái trị 'value1'
+    const value = await new Promise((resolve, reject) => {
+      //throw 'error2'
+      //throw là để tạo 1 error thủ công để thông báo xuống cho cái catch ở dưới chụp
+      // nma throw không có báo lỗi đc trong hàm callback ( trong tương lai nên phải sài reject với
+      // promise )
+      loadCart(() => {
+        //reject('error3')
+        resolve("value1");
+      });
     });
-  });
+  } catch (error) {
+    console.log("Unexpected error. Pls try again later");
+  }
 
   //await chỉ sử dụng được trong async fun
   // await sẽ đợi 1 promise hoàn thành xong hết ( resolve ) rồi mới iếp tục dòng code

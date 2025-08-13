@@ -68,9 +68,25 @@ export function loadProductsFetch() {
         return new Product(productDetails);
       });
       console.log("load products");
+    })
+    .catch((error) => {
+      console.log("Unexpected error. Pls try again later");
+      console(error);
     });
 
   return promise;
+}
+
+export async function loadProductsFetchAwait() {
+  const response = await fetch("https://supersimplebackend.dev/products");
+  const productsData = await response.json();
+
+  products = productsData.map((productDetails) => {
+    if (productDetails.type === "clothing") return new Clothing(productDetails);
+    return new Product(productDetails);
+  });
+
+  console.log("load products");
 }
 
 // loadProductsFetch().then(() => {
@@ -88,6 +104,11 @@ export function loadProducts(fun) {
     console.log("load products");
     fun();
   });
+
+  xhr.addEventListener("error", (error) => {
+    console.log("Unexpected error. Pls try again later");
+  });
+
   xhr.open("GET", "https://supersimplebackend.dev/products");
   xhr.send();
 }
