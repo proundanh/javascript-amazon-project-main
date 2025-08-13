@@ -30,18 +30,43 @@ import { loadProductsFetch } from "../data/products.js";
 //     renderCheckoutHeader();
 //   });
 
-Promise.all([
-  loadProductsFetch(),
-  new Promise((resolve) => {
+// Promise.all([
+//   loadProductsFetch(),
+//   new Promise((resolve) => {
+//     loadCart(() => {
+//       resolve();
+//     });
+//   }),
+// ]).then(() => {
+//   renderOrderSummary();
+//   renderPaymentSummary();
+//   renderCheckoutHeader();
+// });
+
+async function loadPage() {
+  await loadProductsFetch();
+
+  //có thể lưu giá trị resolve trả về vào 1 biến
+  //như ở đây biến value lưu gái trị 'value1'
+  const value = await new Promise((resolve) => {
     loadCart(() => {
-      resolve();
+      resolve("value1");
     });
-  }),
-]).then(() => {
+  });
+
+  //await chỉ sử dụng được trong async fun
+  // await sẽ đợi 1 promise hoàn thành xong hết ( resolve ) rồi mới iếp tục dòng code
+
   renderOrderSummary();
   renderPaymentSummary();
   renderCheckoutHeader();
-});
+
+  // return "value2";
+} //async nó làm cho 1 hàm trở thành 1 promise/return 1 promise/nếu có return trong async fun thì nó sẽ trở thành value para của .then() kế
+// loadPage().then((value) => {
+//   console.log(value);
+// });
+loadPage();
 /*
 loadProducts(() => {
   loadCart(() => {
