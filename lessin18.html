@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function ex18a() {
+        const xhr = new XMLHttpRequest();
+        xhr.addEventListener("load", () => {
+          console.log(xhr.response);
+        });
+        xhr.open("GET", "https://supersimplebackend.dev/greeting");
+        xhr.send();
+      }
+
+      function ex18b() {
+        const promise = fetch("https://supersimplebackend.dev/greeting")
+          .then((response) => {
+            return response.text();
+          })
+          .then((data) => {
+            console.log(data);
+          });
+      }
+
+      async function ex18c() {
+        const promise = await fetch("https://supersimplebackend.dev/greeting");
+        const data = await promise.text();
+        console.log(data);
+      }
+
+      async function ex18d() {
+        const name = {
+          name: "Proundanh",
+        };
+        const promise = await fetch("https://supersimplebackend.dev/greeting", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: "Proundanh",
+          }),
+        });
+        const data = await promise.text();
+        console.log(data);
+      }
+      async function ex18e() {
+        try {
+          const promise = await fetch("https://amazon.com");
+          const data = await promise.text();
+          console.log(data);
+        } catch (error) {
+          console.log("CORS error");
+        }
+      }
+
+      async function ex18g() {
+        try {
+          const promise = await fetch(
+            "https://supersimplebackend.dev/greeting",
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+            }
+          );
+          const response = await promise.text();
+
+          console.log(response);
+        } catch (error) {
+          if (response.status === 400) {
+            const errorMes = await error.json();
+            console.log(errorMes);
+          } else console.log("network error. pls try again");
+        }
+      }
+
+      ex18g();
+    </script>
+  </body>
+</html>
